@@ -41,6 +41,8 @@ def main() -> None:
         os.makedirs(OUTPUT_DIR, exist_ok=True)
         created_dir = True
 
+    # Guard: the entry must be exactly one emoji character — nothing else.
+    assert len(EMOJI) == 1, "entry must be exactly one emoji"
     # Write exactly one emoji, no trailing newline, no extra text.
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(EMOJI)
