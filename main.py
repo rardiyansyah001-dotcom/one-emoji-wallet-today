@@ -47,6 +47,10 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(EMOJI)
 
+    # Validate the written file: exactly one emoji, 4 bytes, no newline.
+    with open(OUTPUT_PATH, "rb") as f:
+        assert f.read() == EMOJI.encode("utf-8"), "entry.txt must be exactly one emoji"
+
     # The grader collects outputs as another user: leave what we created
     # readable by everyone. Only touch paths this program created.
     os.chmod(OUTPUT_PATH, 0o644)
